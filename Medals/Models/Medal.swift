@@ -154,22 +154,3 @@ struct Medal {
     let type: MedalType
     let value: Double
 }
-
-extension Medal {
-    static let mock = [
-        Medal(type: .longestRun, value: 20000),
-        Medal(type: .highestElevation, value: 2530),
-        Medal(type: .fastest5K, value: 1500),
-        Medal(type: .tenK, value: 3600),
-        Medal(type: .halfMarathon, value: 9000),
-        Medal(type: .marathon, value: 18000),
-        Medal(type: .virtualHalfMarathonRace, value: 9000),
-        Medal(type: .tokyoHakoneEkiden2020, value: 20000),
-        Medal(type: .virtual10kRace, value: 3600),
-        Medal(type: .hakoneEkiden, value: 20000),
-        Medal(type: .mizunoSingaporeEkiden2015, value: 20000),
-        Medal(type: .virtual5KRace, value: 1800),
-        Medal(type: .virtualMarathonRace, value: 18000),
-        
-    ]
-}

@@ -61,6 +61,7 @@ struct MedalsGridViewContent: View {
     var body: some View {
         LazyVGrid(
             columns: columns,
+            alignment: .center,
             spacing: .spacingXLarge,
             pinnedViews: [.sectionHeaders]
         ) {
@@ -68,31 +69,11 @@ struct MedalsGridViewContent: View {
                 
                 Section {
                     ForEach(section.items) { item in
-                        VStack {
-                            Image(item.imageName)
-                            
-                            VStack {
-                                Text(item.title).font(.footnote)
-                                    .bold()
-                                Text(item.subtitle).font(.caption)
-                            }.padding(.top, .spacingSmall)
-                        }.padding(.horizontal)
+                        MedalView(medal: item)
                     }
         
                 } header: {
-
-                    HStack {
-                        Text(section.leadingtitle).font(.footnote).bold()
-                            .foregroundStyle(Color.headerTextSecondary)
-                        Spacer()
-                        if let trailingTitle = section.trailingTitle {
-                            Text(trailingTitle)
-                                .foregroundStyle(Color.headerTextTertiary)
-                        }
-                    }
-                    .padding(.spacingSmall)
-                    .background(Color.headerBackground)
-                    .font(.footnote).bold()
+                    MedalsGridViewSectionTitle(title: section.leadingtitle, subtitle: section.trailingTitle)
                 }
             }
         }
