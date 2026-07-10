@@ -25,6 +25,15 @@ struct MedalsGridView: View {
                 MedalsGridViewContent(sections: viewModel.sections)
             }
         }
+        .toolbar(content: {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                   // no op
+                } label: {
+                    Image(systemName: "ellipsis")
+                }
+            }
+        })
         .task {
             await viewModel.trigger(.viewHasLoaded)
         }
