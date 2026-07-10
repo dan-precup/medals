@@ -9,9 +9,11 @@ import SwiftUI
 
 @main
 struct MedalsApp: App {
+    @State private var serviceRegistry = ServiceRegistry.start()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
+                .environment(serviceRegistry)
         }
     }
 }

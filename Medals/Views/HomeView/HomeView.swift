@@ -7,18 +7,18 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct HomeView: View {
+    @Environment(AppCoordinator.self) var coordinator
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Button("Grid") {
+                coordinator.push(.medalsGridView)
+            }
         }
         .padding()
     }
 }
 
 #Preview {
-    ContentView()
+    HomeView()
 }
