@@ -37,17 +37,30 @@ struct MedalsGridView: View {
 }
 
 struct MedalsGridViewContent: View {
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
     private let minSize: CGFloat = 150
-    var sections: [MedalsGridSection]
-    var body: some View {
-        LazyVGrid(
-            columns: [
+    private var columns: [GridItem] {
+        switch horizontalSizeClass {
+        case .regular:
+            [GridItem(.adaptive(minimum: minSize))]
+        case .compact:
+            [
                 GridItem(
                     .flexible(minimum: minSize),
                     spacing: .spacingXLarge
                 ),
                 GridItem(.flexible(minimum: minSize), spacing: .spacingXLarge)
-            ],
+            ]
+            
+            
+        case .none, .some(_):
+            [GridItem(.adaptive(minimum: minSize))]
+        }
+    }
+    var sections: [MedalsGridSection]
+    var body: some View {
+        LazyVGrid(
+            columns: columns,
             spacing: .spacingXLarge,
             pinnedViews: [.sectionHeaders]
         ) {
