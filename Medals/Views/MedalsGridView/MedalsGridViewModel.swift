@@ -48,9 +48,9 @@ final class MedalsGridViewModel {
             
             guard !isLoading else { return }
             isLoading = true
-//            defer {
-//                isLoading = false
-//            }
+            defer {
+                isLoading = false
+            }
             
             var userMedals = [MedalType: Medal]()
             var userMedalsForCategoryCount = [MedalCategory: Int]()

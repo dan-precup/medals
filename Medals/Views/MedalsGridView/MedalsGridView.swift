@@ -20,12 +20,11 @@ struct MedalsGridView: View {
                 HStack {
                     ProgressView()
                     Text("Loading...").font(.footnote)
-                }
+                }.padding(.vertical)
             } else {
                 MedalsGridViewContent(sections: viewModel.sections)
             }
         }
-        .padding(.vertical)
         .task {
             await viewModel.trigger(.viewHasLoaded)
         }
@@ -33,20 +32,54 @@ struct MedalsGridView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color.navBar, for: .navigationBar)
             .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
     }
 }
 
 struct MedalsGridViewContent: View {
-    @State var sections: [MedalsGridSection]
+    private let minSize: CGFloat = 150
+    var sections: [MedalsGridSection]
     var body: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: .spacingMedium), GridItem(.flexible(), spacing: .spacingMedium)]) {
+        LazyVGrid(
+            columns: [
+                GridItem(
+                    .flexible(minimum: minSize),
+                    spacing: .spacingXLarge
+                ),
+                GridItem(.flexible(minimum: minSize), spacing: .spacingXLarge)
+            ],
+            spacing: .spacingXLarge,
+            pinnedViews: [.sectionHeaders]
+        ) {
             ForEach(sections) { section in
                 
                 Section {
-                    
-                    
+                    ForEach(section.items) { item in
+                        VStack {
+                            Image(item.imageName)
+                            
+                            VStack {
+                                Text(item.title).font(.footnote)
+                                    .bold()
+                                Text(item.subtitle).font(.caption)
+                            }.padding(.top, .spacingSmall)
+                        }.padding(.horizontal)
+                    }
+        
                 } header: {
-                    Text(section.leadingtitle)
+
+                    HStack {
+                        Text(section.leadingtitle).font(.footnote).bold()
+                            .foregroundStyle(Color.headerTextSecondary)
+                        Spacer()
+                        if let trailingTitle = section.trailingTitle {
+                            Text(trailingTitle)
+                                .foregroundStyle(Color.headerTextTertiary)
+                        }
+                    }
+                    .padding(.spacingSmall)
+                    .background(Color.headerBackground)
+                    .font(.footnote).bold()
                 }
             }
         }
