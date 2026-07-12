@@ -7,8 +7,11 @@
 
 import SwiftUI
 
+/// Sticky section header used inside the medal grid.
 struct MedalsGridViewSectionTitle: View {
+    /// Leading section title.
     let title: String
+    /// Optional trailing text, typically a count.
     let subtitle: String?
     var body: some View {
         HStack(alignment: .top) {

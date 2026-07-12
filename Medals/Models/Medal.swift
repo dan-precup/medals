@@ -7,9 +7,11 @@
 
 import Foundation
 
+/// Puts meds into 2 categories, either personal records or virutal rances
 enum MedalCategory: Int, CaseIterable {
     case personalRecords, virtualRaces
     
+    /// GIves a name to the category
     var title: String {
         switch self {
         case .personalRecords:
@@ -19,6 +21,7 @@ enum MedalCategory: Int, CaseIterable {
         }
     }
     
+    /// Tracks wheather the category needs a count ie: 4/6 medals
     var needsCount: Bool {
         switch self {
         case .personalRecords:
@@ -29,9 +32,11 @@ enum MedalCategory: Int, CaseIterable {
     }
 }
 
+/// The medal types
 enum MedalType: Int, CaseIterable {
     case longestRun, highestElevation, fastest5K, tenK, halfMarathon, marathon, virtualHalfMarathonRace, tokyoHakoneEkiden2020, virtual10kRace, hakoneEkiden, mizunoSingaporeEkiden2015, virtual5KRace, virtualMarathonRace
     
+    /// Medal Name
     var name: String {
         switch self {
         case .longestRun:
@@ -63,6 +68,7 @@ enum MedalType: Int, CaseIterable {
         }
     }
     
+    /// Medal image name
     var imageName: String {
         switch self {
         case .longestRun:
@@ -94,6 +100,7 @@ enum MedalType: Int, CaseIterable {
         }
     }
     
+    /// The category each medal belongs to
     var category: MedalCategory {
         switch self {
         case .longestRun,
@@ -114,12 +121,13 @@ enum MedalType: Int, CaseIterable {
         }
     }
     
+    /// Each medal has a different value type, ie: `.longestRun`'s value is measured in `.time` while `.highestElevation` is measured in `.height`
     var dataType: MedalDataType {
         switch self {
             case .longestRun:
                 .time
             case .highestElevation:
-                .time
+                .height
             case .fastest5K:
                 .time
             case .tenK:
@@ -146,11 +154,20 @@ enum MedalType: Int, CaseIterable {
     }
 }
 
+/// The data type for each medal
 enum MedalDataType {
-    case time, height
+    /// Value measured in seconds.
+    case time
+    /// Value measured in feet.
+    case height
 }
 
+/// The user medal data, contains information about the medal and user relative data - date aquired, the value for that specific data type
 struct Medal {
+    /// Date the medal was earned.
+    let date: Date
+    /// The medal type.
     let type: MedalType
+    /// The value for the medal's `dataType`.
     let value: Double
 }

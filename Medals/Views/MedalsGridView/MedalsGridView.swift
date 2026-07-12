@@ -7,9 +7,12 @@
 
 import SwiftUI
 
+/// Screen that shows the user's medals grouped by category.
 struct MedalsGridView: View {
     @State private var viewModel: MedalsGridViewModel
-    
+
+    /// Creates a grid view bound to the given view model.
+    /// - Parameter viewModel: The view model driving the screen.
     init(viewModel: MedalsGridViewModel) {
         self.viewModel = viewModel
     }
@@ -31,12 +34,21 @@ struct MedalsGridView: View {
                    // no op
                 } label: {
                     Image(systemName: "ellipsis")
+                        .rotationEffect(.degrees(-90))
                 }
             }
         })
         .task {
             await viewModel.trigger(.viewHasLoaded)
         }
+        .alert("Sorry", isPresented: Binding(
+              get: { viewModel.errorMesage != nil },
+              set: { if !$0 { viewModel.errorMesage = nil } }
+          )) {
+              Button("OK", role: .cancel) { }
+          } message: {
+              Text(viewModel.errorMesage ?? "")
+          }
         .navigationTitle("Achievements")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color.navBar, for: .navigationBar)
@@ -45,6 +57,7 @@ struct MedalsGridView: View {
     }
 }
 
+/// Renders the sectioned medal grid, adapting column count to size class.
 struct MedalsGridViewContent: View {
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     private let minSize: CGFloat = 150
@@ -66,6 +79,7 @@ struct MedalsGridViewContent: View {
             [GridItem(.adaptive(minimum: minSize))]
         }
     }
+    /// Sections to render in the grid.
     var sections: [MedalsGridSection]
     var body: some View {
         LazyVGrid(
