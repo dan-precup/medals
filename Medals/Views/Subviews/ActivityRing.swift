@@ -27,15 +27,18 @@ struct ActivityRing: View {
             Circle()
                 .stroke(viewData.color.opacity(0.3), lineWidth: viewData.lineWidth)
             Circle()
-                .trim(from: 0, to: viewData.value)
+                .trim(from: 0, to: progress)
                 .stroke(viewData.color,
                         style: StrokeStyle(lineWidth: viewData.lineWidth, lineCap: .round)
-                
+
                 ).rotationEffect(.degrees(-90))
                 .animation(.easeOut, value: progress)
 
                 .onAppear {
                     progress = viewData.value
+                }
+                .onChange(of: viewData.value) { _, newValue in
+                    progress = newValue
                 }
         }
     }
