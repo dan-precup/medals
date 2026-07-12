@@ -71,6 +71,9 @@ struct HomeView: View {
                                 ForEach(viewModel.userMedals) { medal in
                                     MedalView(medal: medal)
                                         .frame(height: Constants.medalsViewHeight)
+                                        .onTapGesture {
+                                            coordinator.push(.medalsGridView)
+                                        }
                                 }
                             }
                         }.scrollIndicators(.hidden)
