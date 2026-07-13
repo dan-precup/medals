@@ -20,6 +20,7 @@ struct HomeView: View {
 
     @State private var viewModel: HomeViewModel
     @Environment(AppCoordinator.self) var coordinator
+    @Environment(\.scenePhase) private var scenePhase
 
     /// Creates a HomeView bound to the given view model.
     /// - Parameter viewModel: The view model driving the screen.
@@ -101,14 +102,12 @@ struct HomeView: View {
         }
         .navigationTitle("Home")
         .navigationSubtitle(viewModel.isLoading ? "Loading..." : "Updated " + viewModel.lastUpdateDate.formatted(.relative(presentation: .named)))
-        .onAppear {
-            Task {
-                await viewModel.trigger(.viewAppeared)
-            }
-        }
-        
         .task {
             await viewModel.trigger(.viewIsLoaded)
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            Task { await viewModel.trigger(.viewIsLoaded) }
         }
     }
     

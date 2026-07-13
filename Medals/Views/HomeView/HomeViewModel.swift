@@ -27,8 +27,6 @@ final class HomeViewModel: NumberFormatTrait {
     enum Input {
         /// Fired once when the view is initially loaded.
         case viewIsLoaded
-        /// Fired every time the view appears.
-        case viewAppeared
     }
     private let healthkitService: any HealthkitService
     private let medalsService: any MedalsService
@@ -84,18 +82,6 @@ final class HomeViewModel: NumberFormatTrait {
     func trigger(_ input: Input) async {
         switch input {
         case .viewIsLoaded:
-            do {
-                try await healthkitService.requestAuthorization()
-            }
-            catch HealthkitServiceError.dataNotAvailableOnDevice {
-                errorMesage = "Sorry, the device does not have any data on it."
-            }
-            
-            catch {
-                handleError(error, logMessage: "Requesting authorization failed")
-            }
-            
-        case .viewAppeared:
             guard !isLoading else { return }
             isLoading = true
             defer {
@@ -117,6 +103,8 @@ final class HomeViewModel: NumberFormatTrait {
             }
             
             do {
+                try await healthkitService.requestAuthorization()
+
                 async let dailyFetch = healthkitService.dailyActity(for: .now)
                 async let workoutsFetch = healthkitService.workouts(
                     startDate: Calendar.current.date(byAdding: .day, value: -Constants.workoutStartDateDelta, to: .now) ?? .now,

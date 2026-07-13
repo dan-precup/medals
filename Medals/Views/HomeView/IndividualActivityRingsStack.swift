@@ -16,7 +16,7 @@ struct IndividualActivityRingsStack: View {
 
     /// View data for one ring entry in the stack.
     struct ViewData: Identifiable {
-        var id: String { label + value + goal }
+        var id: String { label }
         /// View data for the small ring.
         let ringViewData: ActivityRing.ViewData
         /// Metric label (e.g. `"Calories"`).
